@@ -70,6 +70,7 @@
             <button onclick="showPage('home')" class="hover:text-[var(--primary)] transition">Главная</button>
             <button onclick="showPage('map-page')" class="hover:text-[var(--primary)] transition">Карта</button>
             <button onclick="showPage('profile')" class="hover:text-[var(--primary)] transition">Профиль</button>
+            <button onclick="location.href='feedback.html'" class="hover:text-[var(--primary)] transition">Отзывы</button>
             <button onclick="openStaffModal()" class="flex items-center gap-2 text-[var(--secondary)]"><i data-lucide="lock" class="w-4"></i> Staff</button>
         </nav>
         <div class="flex items-center gap-6">
@@ -204,7 +205,7 @@
         </section>
 
         <section class="text-center py-20 bg-gradient-to-br from-[var(--primary)]/10 to-transparent rounded-3xl shadow-inner">
-            <h2 class="text-5xl font-black uppercase mb-6">Присоединяйся к нам!</h2>
+            <h2 class="text-5xl font-black uppercase mb-6">Будьте с нами!</h2>
             <p class="text-xl opacity-80 mb-10 max-w-3xl mx-auto">
                 Каждый сданный килограмм отходов — это вклад в чистый Бишкек и дополнительный доход для вас. Станьте частью экологической революции уже сегодня!
             </p>
@@ -414,6 +415,7 @@
         <button onclick="showPage('map-page')" class="nav-btn transition-all"><i data-lucide="map"></i></button>
         <button onclick="openStaffModal()" class="nav-btn text-orange-500 transition-all"><i data-lucide="shield"></i></button>
         <button onclick="showPage('profile')" class="nav-btn transition-all"><i data-lucide="user"></i></button>
+        <button onclick="location.href='feedback.html'" class="nav-btn transition-all"><i data-lucide="message-square"></i></button>
         <button onclick="toggleTheme()" class="nav-btn transition-all"><i data-lucide="palette"></i></button>
     </nav>
 

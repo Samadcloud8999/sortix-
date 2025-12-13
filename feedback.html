@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы и жалобы — Sortix</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --bg: #F8FAFC; --text: #0F172A; --primary: #3BCB67; --secondary: #6F3BEF; --accent: #FFD23F;
+        }
+        .theme-dark-eco { --bg: #052c1e; --text: #ffffff; --primary: #3BCB67; --secondary: #8B5CF6; --accent: #34D399; }
+        .theme-bright { --bg: #ffffff; --text: #0F172A; --primary: #10B981; --secondary: #6366F1; --accent: #FBBF24; }
+
+        body { font-family: 'Manrope', sans-serif; background-color: var(--bg); color: var(--text); transition: all 0.5s ease; min-height: 100vh; }
+        h1, h2, h3 { font-family: 'Unbounded', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.2); }
+
+        .star { cursor: pointer; transition: transform 0.2s; }
+        .star:hover { transform: scale(1.2); }
+        .star.active { color: #FFD23F; text-shadow: 0 0 10px #FFD23F; }
+
+        .feedback-photo {
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="theme-bright">
+
+    <!-- Хедер как на главной -->
+    <header class="hidden lg:flex fixed top-0 w-full z-[100] p-6 justify-between items-center glass px-4 lg:px-20">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] rounded-2xl rotate-12 flex items-center justify-center text-white shadow-lg">
+                <i data-lucide="recycle"></i>
+            </div>
+            <span class="text-2xl font-black tracking-tighter uppercase">Sortix</span>
+        </div>
+        <nav class="flex gap-8 font-bold uppercase text-xs tracking-widest">
+            <a href="index.html" class="hover:text-[var(--primary)] transition">Главная</a>
+            <a href="index.html#map-page" class="hover:text-[var(--primary)] transition">Карта</a>
+            <a href="index.html#profile" class="hover:text-[var(--primary)] transition">Профиль</a>
+            <a href="feedback.html" class="text-[var(--primary)]">Отзывы</a>
+        </nav>
+        <div class="flex items-center gap-6">
+            <button onclick="toggleTheme()" class="p-3 rounded-full bg-slate-100 dark:bg-slate-800"><i data-lucide="palette"></i></button>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-20 px-4 lg:px-20 max-w-6xl mx-auto">
+        <h1 class="text-5xl md:text-7xl font-black uppercase text-center mb-6">
+            ОТЗЫВЫ И <span class="text-[var(--primary)]">ЖАЛОБЫ</span>
+        </h1>
+        <p class="text-xl opacity-70 text-center mb-12 max-w-3xl mx-auto">
+            Помогите нам сделать Sortix лучше! Оставьте отзыв или сообщите о переполненном автомате — ваше фото и сообщение будут видны всем.
+        </p>
+
+        <!-- Форма отзыва -->
+        <div class="glass rounded-3xl p-8 lg:p-12 shadow-2xl mb-16">
+            <h2 class="text-3xl font-black mb-8">Оставить отзыв или жалобу</h2>
+
+            <div class="mb-8">
+                <label class="block text-lg font-bold mb-4">Оцените сервис</label>
+                <div class="flex gap-4 text-5xl" id="stars">
+                    <i data-lucide="star" class="star" data-value="1"></i>
+                    <i data-lucide="star" class="star" data-value="2"></i>
+                    <i data-lucide="star" class="star" data-value="3"></i>
+                    <i data-lucide="star" class="star" data-value="4"></i>
+                    <i data-lucide="star" class="star" data-value="5"></i>
+                </div>
+                <p class="mt-2 text-sm opacity-70" id="rating-text">Нажмите на звёзды</p>
+            </div>
+
+            <div class="mb-8">
+                <label class="block text-lg font-bold mb-4">Ваше имя</label>
+                <input type="text" id="user-name" placeholder="Например, Айгуль" class="w-full p-5 bg-slate-100 dark:bg-slate-800 rounded-2xl focus:outline-none focus:ring-4 focus:ring-[var(--primary)]/50 text-lg">
+            </div>
+
+            <div class="mb-8">
+                <label class="block text-lg font-bold mb-4">Сообщение</label>
+                <textarea id="user-message" rows="5" placeholder="Расскажите о вашем опыте или укажите адрес переполненного автомата..." class="w-full p-5 bg-slate-100 dark:bg-slate-800 rounded-2xl focus:outline-none focus:ring-4 focus:ring-[var(--primary)]/50 text-lg resize-none"></textarea>
+            </div>
+
+            <div class="mb-10">
+                <label class="block text-lg font-bold mb-4">Прикрепить фото (переполненный автомат, мусор рядом и т.д.)</label>
+                <input type="file" id="photo-input" accept="image/*" class="block w-full text-sm text-slate-500 file:mr-4 file:py-3 file:px-6 file:rounded-full file:border-0 file:text-sm file:font-bold file:bg-[var(--primary)] file:text-white hover:file:bg-[var(--primary)]/90 cursor-pointer">
+                <div id="photo-preview" class="mt-6 hidden">
+                    <img id="preview-img" class="feedback-photo w-full" alt="Предпросмотр фото">
+                </div>
+            </div>
+
+            <button onclick="submitFeedback()" class="px-12 py-6 bg-[var(--secondary)] text-white rounded-3xl font-black text-xl shadow-2xl hover:scale-105 transition-all">
+                ОТПРАВИТЬ ОТЗЫВ
+            </button>
+        </div>
+
+        <!-- Публичные отзывы -->
+        <h2 class="text-4xl font-black uppercase text-center mb-12">Отзывы пользователей</h2>
+        <div id="feedback-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Отзывы будут добавляться сюда через JS -->
+        </div>
+
+        <div class="text-center mt-16">
+            <a href="index.html" class="px-10 py-5 glass rounded-3xl font-black border-2 border-[var(--primary)] text-[var(--primary)] shadow-xl hover:scale-105 transition-all">
+                ← Вернуться на главную
+            </a>
+        </div>
+    </main>
+
+    <!-- Мобильная навигация -->
+    <nav class="lg:hidden fixed bottom-6 left-4 right-4 z-[100] p-4 glass rounded-[2.5rem] flex justify-around items-center border border-white/30 shadow-2xl">
+        <a href="index.html" class="nav-btn transition-all"><i data-lucide="home"></i></a>
+        <a href="index.html#map-page" class="nav-btn transition-all"><i data-lucide="map"></i></a>
+        <a href="feedback.html" class="nav-btn text-[var(--primary)] transition-all"><i data-lucide="message-square"></i></a>
+        <a href="index.html#profile" class="nav-btn transition-all"><i data-lucide="user"></i></a>
+        <button onclick="toggleTheme()" class="nav-btn transition-all"><i data-lucide="palette"></i></button>
+    </nav>
+
+    <script>
+        lucide.createIcons();
+
+        // Тема
+        function toggleTheme() {
+            const body = document.body;
+            if (body.classList.contains('theme-bright')) {
+                body.classList.replace('theme-bright', 'theme-dark-eco');
+            } else {
+                body.classList.replace('theme-dark-eco', 'theme-bright');
+            }
+        }
+
+        // Звёзды
+        let rating = 0;
+        document.querySelectorAll('.star').forEach(star => {
+            star.addEventListener('click', () => {
+                rating = star.dataset.value;
+                document.querySelectorAll('.star').forEach(s => {
+                    s.classList.toggle('active', s.dataset.value <= rating);
+                });
+                document.getElementById('rating-text').innerText = `Оценка: ${rating} из 5`;
+            });
+        });
+
+        // Предпросмотр фото
+        document.getElementById('photo-input').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const preview = document.getElementById('preview-img');
+                    preview.src = ev.target.result;
+                    document.getElementById('photo-preview').classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Отправка отзыва
+        function submitFeedback() {
+            const name = document.getElementById('user-name').value.trim() || 'Аноним';
+            const message = document.getElementById('user-message').value.trim();
+            const photoSrc = document.getElementById('preview-img').src || null;
+
+            if (rating === 0) {
+                alert('Пожалуйста, поставьте оценку звёздами');
+                return;
+            }
+            if (!message) {
+                alert('Напишите текст отзыва или жалобы');
+                return;
+            }
+
+            const feedback = {
+                name,
+                rating,
+                message,
+                photo: photoSrc,
+                date: new Date().toLocaleDateString('ru-RU')
+            };
+
+            // Сохраняем в localStorage
+            let feedbacks = JSON.parse(localStorage.getItem('sortix-feedbacks') || '[]');
+            feedbacks.unshift(feedback); // новый сверху
+            localStorage.setItem('sortix-feedbacks', JSON.stringify(feedbacks));
+
+            // Очищаем форму
+            document.getElementById('user-name').value = '';
+            document.getElementById('user-message').value = '';
+            document.getElementById('photo-input').value = '';
+            document.getElementById('photo-preview').classList.add('hidden');
+            rating = 0;
+            document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+            document.getElementById('rating-text').innerText = 'Нажмите на звёзды';
+
+            alert('Спасибо! Ваш отзыв опубликован.');
+            loadFeedbacks();
+        }
+
+        // Загрузка отзывов
+        function loadFeedbacks() {
+            const list = document.getElementById('feedback-list');
+            list.innerHTML = '';
+            const feedbacks = JSON.parse(localStorage.getItem('sortix-feedbacks') || '[]');
+
+            if (feedbacks.length === 0) {
+                list.innerHTML = '<p class="text-center col-span-full opacity-60 text-xl">Пока нет отзывов. Будьте первым!</p>';
+                return;
+            }
+
+            feedbacks.forEach(f => {
+                const card = document.createElement('div');
+                card.className = 'p-8 bg-white dark:bg-slate-800 rounded-3xl shadow-2xl';
+                card.innerHTML = `
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] rounded-full flex items-center justify-center text-white font-black text-xl">
+                            ${f.name[0].toUpperCase()}
+                        </div>
+                        <div>
+                            <p class="font-black">${f.name}</p>
+                            <p class="text-sm opacity-60">${f.date}</p>
+                        </div>
+                        <div class="ml-auto flex gap-1">
+                            ${Array(5).fill().map((_, i) => `<i data-lucide="star" class="${i < f.rating ? 'fill-[#FFD23F] text-[#FFD23F]' : 'text-gray-300'} w-5 h-5"></i>`).join('')}
+                        </div>
+                    </div>
+                    <p class="mb-4 opacity-80">${f.message.replace(/\n/g, '<br>')}</p>
+                    ${f.photo ? `<img src="${f.photo}" class="feedback-photo w-full mb-4" alt="Фото от пользователя">` : ''}
+                `;
+                list.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Загружаем при открытии страницы
+        window.onload = () => {
+            loadFeedbacks();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
