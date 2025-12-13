@@ -45,86 +45,177 @@
             О ПРОЕКТЕ <br><span class="text-[var(--primary)]">SORTIX</span>
         </h1>
 
-        <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
-            <div>
-                <h2 class="text-4xl font-black mb-8">Чистый Бишкек начинается с тебя</h2>
-                <p class="text-xl opacity-80 mb-6">
-                    Sortix — это первый в Кыргызстане проект умных автоматов по приёму вторсырья с мгновенной выплатой вознаграждения. Мы устанавливаем современные фандоматы по всему Бишкеку, чтобы сделать сортировку отходов удобной, выгодной и привычкой для каждого жителя.
-                </p>
-                <p class="text-lg opacity-80 mb-8">
-                    Проект запущен в 2024 году в рамках программы Digital Ecology при поддержке мэрии Бишкека и экологических партнёров. Сегодня работает 30 автоматов, а к 2026 году планируется покрытие всего города.
-                </p>
-                <div class="flex flex-wrap gap-4">
-                    <a href="index.html" class="px-10 py-5 bg-[var(--secondary)] text-white rounded-3xl font-black shadow-2xl hover:scale-105 transition-all">
-                        Вернуться на главную
-                    </a>
-                    <a href="index.html#map-page" class="px-10 py-5 glass rounded-3xl font-black border-2 border-[var(--primary)] text-[var(--primary)]">
-                        Найти автомат
-                    </a>
-                </div>
-            </div>
-            <div class="bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] rounded-3xl h-96 flex items-center justify-center shadow-2xl">
-                <i data-lucide="recycle" class="w-64 h-64 text-white opacity-80"></i>
-            </div>
-        </section>
-
-        <section class="mb-24">
-            <h2 class="text-4xl font-black uppercase text-center mb-12">Как работает Sortix?</h2>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div class="text-center p-8 bg-slate-50 dark:bg-slate-800 rounded-3xl shadow-xl">
-                    <div class="w-24 h-24 bg-[var(--primary)] rounded-full mx-auto mb-6 flex items-center justify-center text-white text-4xl font-black">1</div>
-                    <h3 class="font-black text-xl mb-3">Найди автомат</h3>
-                    <p class="opacity-70">На карте сайта или в мобильном приложении</p>
-                </div>
-                <div class="text-center p-8 bg-slate-50 dark:bg-slate-800 rounded-3xl shadow-xl">
-                    <div class="w-24 h-24 bg-[var(--primary)] rounded-full mx-auto mb-6 flex items-center justify-center text-white text-4xl font-black">2</div>
-                    <h3 class="font-black text-xl mb-3">Отсканируй QR</h3>
-                    <p class="opacity-70">Из личного кабинета</p>
-                </div>
-                <div class="text-center p-8 bg-slate-50 dark:bg-slate-800 rounded-3xl shadow-xl">
-                    <div class="w-24 h-24 bg-[var(--primary)] rounded-full mx-auto mb-6 flex items-center justify-center text-white text-4xl font-black">3</div>
-                    <h3 class="font-black text-xl mb-3">Сдай отходы</h3>
-                    <p class="opacity-70">Пластик, бумага, алюминий</p>
-                </div>
-                <div class="text-center p-8 bg-slate-50 dark:bg-slate-800 rounded-3xl shadow-xl">
-                    <div class="w-24 h-24 bg-[var(--primary)] rounded-full mx-auto mb-6 flex items-center justify-center text-white text-4xl font-black">4</div>
-                    <h3 class="font-black text-xl mb-3">Получи деньги</h3>
-                    <p class="opacity-70">Мгновенно на MBank или другие кошельки</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="mb-24">
-            <h2 class="text-4xl font-black uppercase text-center mb-12">Наши достижения</h2>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
-                <div class="text-center p-10 bg-gradient-to-br from-green-500 to-green-600 text-white rounded-3xl shadow-2xl">
-                    <p class="text-5xl font-black mb-2">15+ т</p>
-                    <p class="opacity-90">Собрано пластика</p>
-                </div>
-                <div class="text-center p-10 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-3xl shadow-2xl">
-                    <p class="text-5xl font-black mb-2">5 000+</p>
-                    <p class="opacity-90">Активных пользователей</p>
-                </div>
-                <div class="text-center p-10 bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-3xl shadow-2xl">
-                    <p class="text-5xl font-black mb-2">750к+ с</p>
-                    <p class="opacity-90">Выплачено жителям</p>
-                </div>
-                <div class="text-center p-10 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-3xl shadow-2xl">
-                    <p class="text-5xl font-black mb-2">30</p>
-                    <p class="opacity-90">Автоматов в городе</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="text-center">
-            <h2 class="text-4xl font-black uppercase mb-8">Присоединяйся к чистому будущему</h2>
-            <p class="text-xl opacity-80 mb-10 max-w-3xl mx-auto">
-                Каждый сданный килограмм пластика — это шаг к чистому Бишкеку. Вместе мы можем изменить город к лучшему.
-            </p>
-            <a href="index.html" class="inline-block px-12 py-6 bg-[var(--primary)] text-white rounded-3xl font-black text-2xl shadow-2xl hover:scale-105 transition-all">
-                Начать сдавать отходы
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-24 py-12">
+    <div class="order-2 lg:order-1">
+        <h2 class="text-4xl md:text-5xl font-black mb-8 leading-tight">Чистый Бишкек <br><span class="text-[var(--primary)]">начинается с тебя</span></h2>
+        <p class="text-xl opacity-80 mb-6 leading-relaxed">
+            Sortix — это первый в Кыргызстане проект умных автоматов по приёму вторсырья с мгновенной выплатой вознаграждения. Мы устанавливаем современные фандоматы по всему Бишкеку, чтобы сделать сортировку отходов удобной, выгодной и привычкой для каждого жителя.
+        </p>
+        <p class="text-lg opacity-80 mb-10 leading-relaxed">
+            Проект запущен в 2025 году в рамках программы Digital Ecology при поддержке мэрии Бишкека и экологических партнёров. Сегодня работает 30 автоматов, а к 2026 году планируется покрытие всего города.
+        </p>
+        <div class="flex flex-wrap gap-6">
+            <a href="index.html" class="px-12 py-6 bg-[var(--secondary)] text-white rounded-3xl font-black text-lg shadow-2xl hover:scale-105 hover:shadow-3xl transition-all">
+                Вернуться на главную
             </a>
-        </section>
+            <a href="index.html#map-page" class="text-black-500 px-12 py-6 glass rounded-3xl font-black text-lg border-4 border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)]/10 transition-all">
+                Найти автомат
+            </a>
+        </div>
+    </div>
+
+    <div class="order-1 lg:order-2 relative overflow-hidden rounded-3xl shadow-3xl group">
+        <img src="https://www.rts.com/wp-content/uploads/2023/11/eagles_edited-cropped-1-1024x638.png" alt="Умный автомат Sortix для приёма вторсырья" class="w-full h-96 lg:h-full object-cover transition-transform duration-700 group-hover:scale-110">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80"></div>
+        <div class="absolute bottom-8 left-8 right-8 text-white">
+            <p class="text-xl font-black opacity-90">Современный автомат Sortix</p>
+            <p class="text-sm opacity-70">Принимает пластик, бумагу и алюминий</p>
+        </div>
+    </div>
+</section>
+
+       <section class="mb-24 py-12">
+    <h2 class="text-4xl md:text-5xl font-black uppercase text-center mb-16">Как работает Sortix?</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+        <!-- Шаг 1: Найди автомат -->
+        <div class="group relative overflow-hidden rounded-3xl shadow-2xl hover:shadow-3xl transition-all duration-500 hover:-translate-y-4">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <img src="https://www.tomra.com/_images/-/media/project/tomra/tomra/discover/news/photos/tomra-r2-reverse-vending-machine-1.jpg?hash=cd2e49a0efff06eddbf294b4c105738b6ef4e28e6bd2d935b8c99f67160570d2&w=710&h=398&q=75&fit=crop&format=webp" alt="Умный автомат Sortix" class="w-full h-80 object-cover">
+            <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-16 h-16 bg-[var(--primary)] rounded-full flex items-center justify-center text-3xl font-black shadow-lg">1</div>
+                    <i data-lucide="map-pin" class="w-10 h-10 opacity-80"></i>
+                </div>
+                <h3 class="text-2xl font-black mb-2">Найди автомат</h3>
+                <p class="opacity-90 text-sm">На интерактивной карте сайта или в мобильном приложении</p>
+            </div>
+        </div>
+
+        <!-- Шаг 2: Отсканируй QR -->
+        <div class="group relative overflow-hidden rounded-3xl shadow-2xl hover:shadow-3xl transition-all duration-500 hover:-translate-y-4">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <img src="https://apicms.thestar.com.my/uploads/images/2023/05/12/2069522.webp" alt="Сканирование QR-кода телефоном" class="w-full h-80 object-cover">
+            <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-16 h-16 bg-[var(--primary)] rounded-full flex items-center justify-center text-3xl font-black shadow-lg">2</div>
+                    <i data-lucide="qr-code" class="w-10 h-10 opacity-80"></i>
+                </div>
+                <h3 class="text-2xl font-black mb-2">Отсканируй QR</h3>
+                <p class="opacity-90 text-sm">Поднеси телефон к сканеру — система узнает тебя по профилю</p>
+            </div>
+        </div>
+
+        <!-- Шаг 3: Сдай отходы -->
+        <div class="group relative overflow-hidden rounded-3xl shadow-2xl hover:shadow-3xl transition-all duration-500 hover:-translate-y-4">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <img src="https://thumbs.dreamstime.com/b/person-deposits-plastic-bottle-recycling-machine-symbolizing-environmental-responsibility-eco-friendly-actions-public-341163360.jpg" alt="Сдача пластиковой бутылки в автомат" class="w-full h-80 object-cover">
+            <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-16 h-16 bg-[var(--primary)] rounded-full flex items-center justify-center text-3xl font-black shadow-lg">3</div>
+                    <i data-lucide="trash-2" class="w-10 h-10 opacity-80"></i>
+                </div>
+                <h3 class="text-2xl font-black mb-2">Сдай отходы</h3>
+                <p class="opacity-90 text-sm">Вставь пластик, бумагу или алюминий — автомат взвесит и оценит</p>
+            </div>
+        </div>
+
+        <!-- Шаг 4: Получи деньги -->
+        <div class="group relative overflow-hidden rounded-3xl shadow-2xl hover:shadow-3xl transition-all duration-500 hover:-translate-y-4">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+            <img src="https://lookaside.fbsbx.com/lookaside/crawler/media/?media_id=3671322153001888" alt="Получение денег на телефон за переработку" class="w-full h-80 object-cover">
+            <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-16 h-16 bg-[var(--primary)] rounded-full flex items-center justify-center text-3xl font-black shadow-lg">4</div>
+                    <i data-lucide="wallet" class="w-10 h-10 opacity-80"></i>
+                </div>
+                <h3 class="text-2xl font-black mb-2">Получи деньги</h3>
+                <p class="opacity-90 text-sm">Вознаграждение мгновенно зачисляется на MBank или другой кошелёк</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+   <!-- Наши достижения — улучшенный дизайн -->
+<section class="mb-32 py-12">
+    <h2 class="text-4xl md:text-5xl font-black uppercase text-center mb-16">Наши достижения</h2>
+    
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-7xl mx-auto">
+        <!-- Собрано пластика -->
+        <div class="group relative p-10 bg-gradient-to-br from-green-500 to-emerald-600 text-white rounded-3xl shadow-2xl hover:shadow-3xl transition-all duration-500 hover:-translate-y-6">
+            <div class="absolute inset-0 bg-white/10 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <i data-lucide="package" class="w-16 h-16 mx-auto mb-6 opacity-90"></i>
+            <p class="text-5xl md:text-6xl font-black mb-3">15+ т</p>
+            <p class="text-lg opacity-90 font-bold">Собрано пластика</p>
+            <p class="text-sm opacity-70 mt-2">Спасено от свалок</p>
+        </div>
+
+        <!-- Активные пользователи -->
+        <div class="group relative p-10 bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-3xl shadow-2xl hover:shadow-3xl transition-all duration-500 hover:-translate-y-6">
+            <div class="absolute inset-0 bg-white/10 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <i data-lucide="users" class="w-16 h-16 mx-auto mb-6 opacity-90"></i>
+            <p class="text-5xl md:text-6xl font-black mb-3">5000+</p>
+            <p class="text-lg opacity-90 font-bold">Активных пользователей</p>
+            <p class="text-sm opacity-70 mt-2">Эко-воинов Бишкека</p>
+        </div>
+
+        <!-- Выплачено жителям -->
+        <div class="group relative p-10 bg-gradient-to-br from-purple-500 to-pink-600 text-white rounded-3xl shadow-2xl hover:shadow-3xl transition-all duration-500 hover:-translate-y-6">
+            <div class="absolute inset-0 bg-white/10 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <i data-lucide="wallet" class="w-16 h-16 mx-auto mb-6 opacity-90"></i>
+            <p class="text-5xl md:text-6xl font-black mb-3">750к+ сом</p>
+            <p class="text-lg opacity-90 font-bold">Выплачено жителям</p>
+            <p class="text-sm opacity-70 mt-2">За переработку отходов</p>
+        </div>
+
+        <!-- Автоматов в городе -->
+        <div class="group relative p-10 bg-gradient-to-br from-orange-500 to-red-600 text-white rounded-3xl shadow-2xl hover:shadow-3xl transition-all duration-500 hover:-translate-y-6">
+            <div class="absolute inset-0 bg-white/10 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+            <i data-lucide="map-pin" class="w-16 h-16 mx-auto mb-6 opacity-90"></i>
+            <p class="text-5xl md:text-6xl font-black mb-3">30</p>
+            <p class="text-lg opacity-90 font-bold">Автоматов в городе</p>
+            <p class="text-sm opacity-70 mt-2">И это только начало!</p>
+        </div>
+    </div>
+</section>
+
+<!-- Призыв к действию — эмоциональный и мощный -->
+<section class="py-24 px-6 rounded-3xl bg-gradient-to-br from-[var(--primary)]/20 via-transparent to-[var(--secondary)]/20 shadow-inner text-center">
+  <div class="text-center py-20">
+    <h2 class="text-5xl md:text-7xl font-black uppercase mb-8 leading-tight">
+        Присоединяйся к <br><span class="text-[var(--primary)]">чистому будущему</span>
+    </h2>
+    <p class="text-xl md:text-2xl opacity-80 mb-12 max-w-3xl mx-auto leading-relaxed">
+        Каждый сданный килограмм пластика — это шаг к чистому Бишкеку. <br class="hidden md:block">
+        Вместе мы можем изменить город к лучшему — и заработать на этом.
+    </p>
+
+    <a href="index.html" class="group inline-flex items-center gap-6 px-16 py-8 
+              bg-black text-white 
+              rounded-3xl font-black text-2xl md:text-3xl 
+              shadow-2xl hover:shadow-3xl transition-all duration-500 
+              hover:scale-110 hover:-translate-y-2 relative overflow-hidden border-4 border-[var(--primary)]">
+        
+        <!-- Зелёное свечение при hover -->
+        <span class="absolute inset-0 bg-[var(--primary)] opacity-0 group-hover:opacity-20 transition-opacity duration-500"></span>
+        
+        <!-- Иконка recycle с вращением -->
+        <i data-lucide="recycle" class="w-12 h-12 text-white group-hover:rotate-180 transition-transform duration-700"></i>
+        
+        <!-- Текст -->
+        <span class="relative z-10">
+            Начать сдавать отходы
+        </span>
+        
+        <!-- Стрелка -->
+        <i data-lucide="arrow-right" class="w-10 h-10 text-white group-hover:translate-x-4 transition-transform duration-300"></i>
+    </a>
+
+    <p class="mt-8 text-lg opacity-70">
+        Стань частью экологической революции уже сегодня!
+    </p>
+</div>
+</section>
     </main>
 
     <nav class="lg:hidden fixed bottom-6 left-6 right-6 z-[100] p-4 glass rounded-[2.5rem] flex justify-around items-center border border-white/30 shadow-2xl">
