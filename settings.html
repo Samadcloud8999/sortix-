@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Настройки — Sortix</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --text: #0F172A;
+      --primary: #22C55E;
+      --secondary: #6366F1;
+      --accent: #FACC15;
+    }
+
+    .theme-dark-eco {
+      --bg: #052c1e;
+      --text: #ECFEF3;
+      --primary: #3BCB67;
+      --secondary: #8B5CF6;
+      --accent: #34D399;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, rgba(99,102,241,0.15), transparent 40%),
+                  radial-gradient(1000px 500px at 90% 10%, rgba(34,197,94,0.15), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    h1, h2 {
+      font-family: 'Unbounded', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(12px);
+      border-radius: 1.75rem;
+      box-shadow: 0 20px 40px rgba(15,23,42,0.08);
+    }
+
+    .theme-dark-eco .card {
+      background: rgba(5,44,30,0.75);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+
+    input, textarea {
+      background: transparent;
+      border: 2px solid rgba(15,23,42,0.15);
+      border-radius: 0.75rem;
+      padding: 0.9rem 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .theme-dark-eco input, .theme-dark-eco textarea {
+      border-color: rgba(236,254,243,0.25);
+      color: var(--text);
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(34,197,94,0.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(99,102,241,0.35);
+      opacity: 0.95;
+    }
+
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(34,197,94,0.15));
+    }
+
+    @media (max-width: 1023px) {
+      .back-mobile-btn {
+        position: fixed;
+        top: 1.25rem;
+        left: 1rem;
+        z-index: 50;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 9999px;
+        background: rgba(255,255,255,0.9);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      }
+    }
+  </style>
+
+  <script>
+    function applyTheme() {
+      const savedTheme = localStorage.getItem('theme') || 'theme-bright';
+      document.body.className = savedTheme;
+    }
+
+    function submitSupportForm(e) {
+      e.preventDefault();
+      alert('Спасибо! Ваше сообщение отправлено в службу поддержки.');
+      e.target.reset();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      lucide.createIcons();
+      document.getElementById('support-form')?.addEventListener('submit', submitSupportForm);
+    });
+  </script>
+</head>
+
+<body class="theme-bright min-h-screen py-12">
+
+  <button onclick="history.back()" class="back-mobile-btn lg:hidden flex items-center justify-center">
+    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+  </button>
+
+  <main class="max-w-4xl mx-auto px-4">
+
+    <!-- Header -->
+    <header class="text-center mb-16">
+      <div class="inline-flex items-center justify-center gap-4 mb-6">
+        <div class="icon-badge">
+          <i data-lucide="settings" class="w-7 h-7 text-indigo-500"></i>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-black uppercase">Настройки</h1>
+      </div>
+      <p class="opacity-70 max-w-xl mx-auto">
+        Управляйте поддержкой и контактами Sortix в одном удобном месте
+      </p>
+    </header>
+
+    <!-- Support -->
+    <section class="card p-8 md:p-12 mb-14">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="icon-badge">
+          <i data-lucide="help-circle" class="w-6 h-6 text-green-500"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black">Поддержка</h2>
+      </div>
+
+      <p class="opacity-70 mb-8 max-w-2xl">
+        Есть вопросы или идеи? Напишите нам — мы ответим максимально быстро.
+      </p>
+
+      <form id="support-form" class="space-y-6">
+        <div>
+          <label class="block font-bold mb-2">Ваше имя</label>
+          <input type="text" required class="w-full" />
+        </div>
+        <div>
+          <label class="block font-bold mb-2">E-mail</label>
+          <input type="email" required class="w-full" />
+        </div>
+        <div>
+          <label class="block font-bold mb-2">Сообщение</label>
+          <textarea rows="5" required class="w-full"></textarea>
+        </div>
+        <button class="btn-primary w-full py-4 text-lg">Отправить</button>
+      </form>
+    </section>
+
+    <!-- Contacts -->
+    <section class="card p-8 md:p-12">
+      <div class="flex items-center gap-4 mb-6">
+        <div class="icon-badge">
+          <i data-lucide="mail" class="w-6 h-6 text-indigo-500"></i>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black">Контакты</h2>
+      </div>
+
+      <div class="space-y-4">
+        <a href="mailto:info@sortix.kg" class="flex items-center gap-4 p-5 rounded-2xl bg-white/60 hover:bg-white transition">
+          <i data-lucide="inbox" class="w-6 h-6 text-green-500"></i>
+          <div>
+            <p class="font-bold">Электронная почта</p>
+            <p class="text-sm opacity-70">info@sortix.kg</p>
+          </div>
+        </a>
+
+        <a href="tel:+996999123456" class="flex items-center gap-4 p-5 rounded-2xl bg-white/60 hover:bg-white transition">
+          <i data-lucide="phone" class="w-6 h-6 text-green-500"></i>
+          <div>
+            <p class="font-bold">Горячая линия</p>
+            <p class="text-sm opacity-70">+996 999 123 456</p>
+          </div>
+        </a>
+
+        <a href="https://t.me/sortix_official" target="_blank" class="flex items-center gap-4 p-5 rounded-2xl bg-white/60 hover:bg-white transition">
+          <i data-lucide="send" class="w-6 h-6 text-green-500"></i>
+          <div>
+            <p class="font-bold">Telegram</p>
+            <p class="text-sm opacity-70">@sortix_official</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

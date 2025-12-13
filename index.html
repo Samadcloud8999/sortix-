@@ -55,9 +55,54 @@
             0% { transform: scale(0.8); opacity: 1; }
             100% { transform: scale(2); opacity: 0; }
         }
+        /* Mobile settings gear */
+        .mobile-settings-gear {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 60;
+            width: 3rem;
+            height: 3rem;
+            display:flex;align-items:center;justify-content:center;
+            border-radius:9999px;
+            background: rgba(255,255,255,0.95);
+            box-shadow: 0 8px 24px rgba(15,23,42,0.12);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .mobile-settings-gear:active{ transform: scale(0.98); }
+
+        /* Embedded settings iframe */
+        #settings .card { padding: 0; overflow: hidden; }
+        #settings .card > .settings-header { padding: 1rem 1.25rem; display:flex;align-items:center;justify-content:space-between;gap:1rem; }
+        #settings iframe { width: 100%; height: 75vh; border: 0; display: block; }
+        /* Auth modal */
+        .auth-overlay { position: fixed; inset: 0; background: linear-gradient(135deg, rgba(15,23,42,0.6), rgba(3,105,161,0.45)); display:flex;align-items:center;justify-content:center; z-index:9999; }
+        .auth-card { width: min(720px, 92%); background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,255,0.95)); border-radius: 1.5rem; box-shadow: 0 30px 80px rgba(2,6,23,0.6); overflow: hidden; display:grid; grid-template-columns: 1fr 1fr; min-height: 520px; transform: translateY(20px); opacity:0; animation: authIn 450ms cubic-bezier(.2,.9,.2,1) forwards; }
+        @keyframes authIn { to { transform: translateY(0); opacity:1; } }
+        .auth-left { padding: 2.25rem; background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(16,185,129,0.04)); display:flex;flex-direction:column;gap:1rem; justify-content:center; }
+        .auth-right { padding: 2.25rem; display:flex;flex-direction:column;gap:1rem; justify-content:center; }
+        .auth-brand { font-family: 'Unbounded', sans-serif; font-weight:900; font-size:1.6rem; letter-spacing:0.02em; }
+        .auth-desc { color: rgba(15,23,42,0.7); font-size:0.95rem; }
+        .auth-input { width:100%; padding:0.9rem 1rem; border-radius:0.75rem; border:1px solid rgba(15,23,42,0.08); background:transparent; font-weight:600; }
+        .auth-switch { background:transparent; border:none; color:var(--secondary); font-weight:800; cursor:pointer; }
+        .auth-footer { display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:0.5rem; }
+        .auth-btn { width:100%; padding:0.9rem 1rem; border-radius:0.75rem; background: linear-gradient(135deg, var(--primary), var(--secondary)); color:white; font-weight:900; box-shadow:0 12px 30px rgba(99,102,241,0.12); }
+        .auth-toggle { display:flex;gap:0.5rem; }
+        @media (max-width: 800px) { .auth-card { grid-template-columns: 1fr; min-height: 620px; } .mobile-settings-gear { top: 0.8rem; left: 0.8rem; } }
     </style>
 </head>
+<script>
+if (localStorage.getItem('sortix_auth') !== 'true') {
+    window.location.href = 'auth.html';
+}
+</script>
+
+
 <body class="theme-bright">
+
+    <button onclick="showPage('settings')" class="mobile-settings-gear lg:hidden" aria-label="Настройки">
+        <i data-lucide="settings" class="w-5 h-5 text-[var(--text)]"></i>
+    </button>
 
     <header class="hidden lg:flex fixed top-0 w-full z-[100] p-6 justify-between items-center glass">
         <div class="flex items-center gap-3">
@@ -66,13 +111,17 @@
             </div>
             <span class="text-2xl font-black tracking-tighter uppercase">Sortix</span>
         </div>
+        
         <nav class="flex gap-8 font-bold uppercase text-xs tracking-widest">
-            <button onclick="showPage('home')" class="hover:text-[var(--primary)] transition">Главная</button>
-            <button onclick="showPage('map-page')" class="hover:text-[var(--primary)] transition">Карта</button>
-            <button onclick="showPage('profile')" class="hover:text-[var(--primary)] transition">Профиль</button>
-            <button onclick="location.href='feedback.html'" class="hover:text-[var(--primary)] transition">Отзывы</button>
-            <button onclick="openStaffModal()" class="flex items-center gap-2 text-[var(--secondary)]"><i data-lucide="lock" class="w-4"></i> Staff</button>
-        </nav>
+    <button onclick="showPage('home')" class="hover:text-[var(--primary)] transition">Главная</button>
+    <button onclick="showPage('map-page')" class="hover:text-[var(--primary)] transition">Карта</button>
+    <button onclick="showPage('profile')" class="hover:text-[var(--primary)] transition">Профиль</button>
+    <button onclick="location.href='feedback.html'" class="hover:text-[var(--primary)] transition">Отзывы</button>
+    
+    <button onclick="showPage('settings')" class="hover:text-[var(--primary)] transition">Настройки</button>
+    
+    <button onclick="openStaffModal()" class="flex items-center gap-2 text-[var(--secondary)]"><i data-lucide="lock" class="w-4"></i> Staff</button>
+</nav>
         <div class="flex items-center gap-6">
             <select onchange="changeLang(this.value)" class="bg-transparent font-black cursor-pointer">
                 <option value="ru">RU</option>
@@ -83,14 +132,14 @@
         </div>
     </header>
 
+
     <main class="pt-10 pb-32 px-4 lg:px-20">
         
      <section id="home" class="page active">
     <div class="max-w-7xl mx-auto px-4 lg:px-10 py-10">
         <div class="flex flex-col lg:flex-row items-center justify-between gap-12 mb-20">
             <div class="lg:w-1/2">
-                <div class="inline-block px-4 py-2 bg-green-100 text-green-700 rounded-full text-xs font-black mb-6 uppercase tracking-widest">Digital Ecology 2025</div>
-                <h1 class="text-4xl md:text-7xl font-black leading-none mb-6" id="hero-title">ЧИСТЫЙ <br><span class="text-[var(--primary)]">БИШКЕК</span> В ОДИН КЛИК</h1>
+                <h1 class="text-4xl md:text-7xl font-black leading-none mb-6 mt-6" id="hero-title">ЧИСТЫЙ <br><span class="text-[var(--primary)]">БИШКЕК</span> В ОДИН КЛИК</h1>
                 <p class="text-lg opacity-70 mb-10 max-w-md" id="hero-desc">
                     Сдавайте пластик, бумагу и алюминий в умные автоматы Sortix — и получайте реальные деньги  Экология + доход в одном действии!
                 </p>
@@ -334,6 +383,25 @@
                             <p class="text-center text-xs opacity-70 mt-6 md:mt-8">Минимальная сумма вывода: 100 сом</p>
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Встроенные Настройки (красиво отображаются внутри index.html) -->
+        <section id="settings" class="page">
+            <div class="max-w-4xl mx-auto px-4 py-8">
+                <div class="card">
+                    <div class="settings-header">
+                        <div class="flex items-center gap-4">
+                            <div class="icon-badge"><i data-lucide="settings" class="w-6 h-6 text-indigo-500"></i></div>
+                            <h2 class="text-2xl font-black">Настройки</h2>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="showPage('home')" class="lg:hidden p-3 rounded-full bg-white/80"><i data-lucide="arrow-left"></i></button>
+                            <button onclick="toggleTheme()" class="p-3 rounded-full bg-slate-100"><i data-lucide="palette"></i></button>
+                        </div>
+                    </div>
+                    <iframe src="settings.html" title="Настройки Sortix" loading="lazy"></iframe>
                 </div>
             </div>
         </section>

@@ -147,3 +147,25 @@ main, section, .page {
     max-width: 100%;
     overflow-x: hidden;
 }
+
+/* Добавьте в блок <style> */
+@media (max-width: 1023px) { /* lg:hidden */
+    .settings-mobile-btn {
+        position: fixed;
+        top: 1.5rem; /* 6 (p-6) - 1.5 (p-3) = 4.5. 1.5rem ~ 24px */
+        left: 1rem;
+        z-index: 101;
+        background-color: var(--bg);
+        border: 1px solid rgba(15, 23, 42, 0.1); /* Простая граница для видимости */
+        box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem; /* 48px */
+        height: 3rem; /* 48px */
+    }
+    .theme-dark-eco .settings-mobile-btn, .theme-bright .settings-mobile-btn {
+        background-color: var(--bg);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+}

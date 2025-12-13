@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sortix — Вход</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+body { font-family: Manrope, sans-serif; }
+.input {
+  width:100%;
+  padding:1.2rem;
+  border-radius:1.25rem;
+  background:#f1f5f9;
+  font-weight:700;
+  outline:none;
+}
+.btn {
+  width:100%;
+  padding:1.2rem;
+  border-radius:1.25rem;
+  background:linear-gradient(135deg,#10b981,#6366f1);
+  color:white;
+  font-weight:900;
+  font-size:1.1rem;
+}
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-500 to-indigo-600">
+
+<div class="bg-white w-[360px] max-w-[92%] rounded-[2rem] p-8 shadow-2xl text-center">
+
+  <h1 class="font-[Unbounded] font-black text-3xl mb-2">SORTIX</h1>
+  <p class="opacity-60 mb-6">Вход / Регистрация</p>
+
+  <input id="name" class="input mb-4" placeholder="Ваше имя">
+
+  <input id="phone" class="input mb-6" placeholder="Телефон">
+
+  <button onclick="enter()" class="btn">
+    ПРОДОЛЖИТЬ
+  </button>
+
+  <p class="text-xs opacity-50 mt-4">
+    Без регистрации сайт недоступен
+  </p>
+
+</div>
+
+<script>
+function enter() {
+  const name = document.getElementById('name').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+
+  if (!name || !phone) {
+    alert('Введите имя и телефон');
+    return;
+  }
+
+  localStorage.setItem('sortix_auth', 'true');
+  localStorage.setItem('sortix_user', JSON.stringify({ name, phone }));
+
+  window.location.href = 'index.html';
+}
+</script>
+
+</body>
+</html>
