@@ -9,13 +9,12 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
     
     <style>
         :root {
             --bg: #F8FAFC; --text: #0F172A; --primary: #3BCB67; --secondary: #6F3BEF; --accent: #FFD23F;
         }
-        /* Темы */
         .theme-dark-eco { --bg: #052c1e; --text: #ffffff; --primary: #3BCB67; --secondary: #8B5CF6; --accent: #34D399; }
         .theme-bright { --bg: #ffffff; --text: #0F172A; --primary: #10B981; --secondary: #6366F1; --accent: #FBBF24; }
 
@@ -69,7 +68,7 @@
                         <button class="px-10 py-5 glass rounded-3xl font-black border-2 border-[var(--primary)] text-[var(--primary)]">О ПРОЕКТЕ</button>
                     </div>
                 </div>
-                <div class="lg:w-1/2 w-full h-[500px]" id="3d-container"></div>
+                <div class="lg:w-1/2 w-full h-[500px]"></div>
             </div>
         </section>
 
@@ -147,14 +146,82 @@
             </div>
         </section>
 
-        <section id="staff-panel" class="page">
-            <div class="flex items-center gap-4 mb-10">
-                <div class="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center text-white"><i data-lucide="shield-alert"></i></div>
-                <h2 class="text-3xl font-black uppercase">Техническая панель</h2>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="staff-bins-grid">
+   <section id="staff-panel" class="page">
+    <div class="px-4 lg:px-0">
+        <!-- Заголовок и общая статистика -->
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-10">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center text-white shadow-xl">
+                    <i data-lucide="shield-alert" class="w-8 h-8"></i>
                 </div>
-        </section>
+                <div>
+                    <h2 class="text-4xl font-black uppercase">Техническая панель</h2>
+                    <p class="opacity-60 text-sm">Мониторинг и управление автоматами Sortix в реальном времени</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <p class="text-sm opacity-60 uppercase tracking-wider">Последнее обновление</p>
+                <p class="text-2xl font-black" id="last-update">13 декабря 2025, 14:32</p>
+            </div>
+        </div>
+
+        <!-- Общая статистика по сети -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+            <div class="p-6 bg-gradient-to-br from-green-500 to-green-600 text-white rounded-3xl shadow-2xl">
+                <p class="text-xs uppercase font-black opacity-80 mb-2">Активных автоматов</p>
+                <p class="text-3xl font-black">30</p>
+                <p class="text-xs opacity-70 mt-2">100% онлайн</p>
+            </div>
+            <div class="p-6 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-3xl shadow-2xl">
+                <p class="text-xs uppercase font-black opacity-80 mb-2">Средняя заполненность</p>
+                <p class="text-3xl font-black" id="avg-fill">54%</p>
+                <p class="text-xs opacity-70 mt-2">Норма</p>
+            </div>
+            <div class="p-6 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-3xl shadow-2xl">
+                <p class="text-xs uppercase font-black opacity-80 mb-2">Требуют очистки</p>
+                <p class="text-3xl font-black" id="urgent-count">7</p>
+                <p class="text-xs opacity-70 mt-2">>80% заполнено</p>
+            </div>
+            <div class="p-6 bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-3xl shadow-2xl">
+                <p class="text-xs uppercase font-black opacity-80 mb-2">Собрано сегодня</p>
+                <p class="text-3xl font-black">142 кг</p>
+                <p class="text-xs opacity-70 mt-2">+28% к вчера</p>
+            </div>
+        </div>
+
+        <!-- Фильтры и поиск -->
+        <div class="mb-8 flex flex-col md:flex-row gap-4">
+            <input type="text" id="staff-search" placeholder="Поиск по ID урны или адресу (например: BIN #12, парк)" 
+                   onkeyup="filterBins()" 
+                   class="flex-1 p-5 bg-slate-100 dark:bg-slate-800 rounded-2xl border-none focus:outline-none focus:ring-4 focus:ring-[var(--primary)]/30 text-lg">
+
+            <select id="staff-filter" onchange="filterBins()" 
+                    class="p-5 bg-slate-100 dark:bg-slate-800 rounded-2xl min-w-[200px]">
+                <option value="">Все автоматы</option>
+                <option value="urgent">🚨 Требуют срочной очистки (>80%)</option>
+                <option value="high">Высокая заполненность (>60%)</option>
+                <option value="normal">Нормальный уровень (20-60%)</option>
+                <option value="low">Низкая заполненность (20%)</option>
+            </select>
+
+            <button onclick="generateStaffStats()" 
+                    class="px-8 py-5 bg-[var(--secondary)] text-white rounded-2xl font-black shadow-xl hover:scale-105 transition-all flex items-center gap-3">
+                <i data-lucide="refresh-cw"></i> Обновить данные
+            </button>
+        </div>
+
+        <!-- Сетка урн -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="staff-bins-grid">
+            <!-- Карточки будут генерироваться через JS -->
+        </div>
+
+        <!-- Подвал панели -->
+        <div class="mt-12 pt-8 border-t border-slate-300 dark:border-slate-700 text-center opacity-60">
+            <p class="text-sm">Sortix Staff Panel v1.4 | Только для авторизованного персонала</p>
+            <p class="text-xs mt-2">При проблемах с автоматом — свяжитесь с техподдержкой: +996 999 123 456</p>
+        </div>
+    </div>
+</section>
     </main>
 
     <div id="login-modal" class="fixed inset-0 z-[200] hidden items-center justify-center p-6 bg-black/80 backdrop-blur-xl">
@@ -184,7 +251,6 @@
     <script src="map.js"></script>
     <script>
         lucide.createIcons();
-        init3D();
     </script>
 </body>
 </html>
