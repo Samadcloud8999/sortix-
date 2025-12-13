@@ -1,40 +1,86 @@
 /* Фиксированное меню и карта на весь экран */
+/* Базовые правки для адаптивности */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; padding: 0; }
+img, svg { max-width: 100%; height: auto; display: block; }
+
+/* Контейнер страницы/карты */
 #map-page {
-    height: calc(100vh - 80px); /* Вычитаем высоту навигации */
     display: none;
     flex-direction: column;
 }
 #map-page.active { display: flex; }
 
 #map {
-    flex-grow: 1;
     width: 100%;
-    border-radius: 0; /* На мобилках лучше без скруглений для карты во весь экран */
+    flex-grow: 1;
     z-index: 10;
+    border-radius: 16px; /* мягкое скругление на всех устройствах */
+    height: 50vh; /* мобильная высота по умолчанию */
 }
 
-/* Фиксация мобильного меню */
+/* Увеличенные области тапов для мобильной навигации */
+.nav-btn { padding: 10px; min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* Фиксация мобильного меню (backup класс) */
 .mobile-nav {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    height: 70px;
+    height: 72px;
     z-index: 999;
     background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(0,0,0,0.1);
+    border-top: 1px solid rgba(0,0,0,0.06);
     display: flex;
     justify-content: space-around;
     align-items: center;
 }
 
-/* Стиль контейнера маршрута (инструкции сверху) */
+/* Контейнер маршрута (инструкции сверху) */
 .leaflet-routing-container {
     background: white !important;
-    border-radius: 15px !important;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important;
-    max-height: 150px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08) !important;
+    max-height: 160px !important;
     overflow-y: auto !important;
-    font-size: 12px !important;
+    font-size: 13px !important;
+}
+
+/* Карта во весь экран на маленьких устройствах (альтернатива странице карты) */
+@media (max-width: 640px) {
+    #map { height: 55vh; border-radius: 10px; }
+    body { font-size: 15px; }
+    main { padding-left: 14px; padding-right: 14px; }
+    .glass { border-radius: 16px; }
+}
+
+/* Средние экраны */
+@media (min-width: 641px) and (max-width: 1023px) {
+    #map { height: 60vh; border-radius: 18px; }
+    main { padding-left: 20px; padding-right: 20px; }
+}
+
+/* Десктоп */
+@media (min-width: 1024px) {
+    #map { height: 65vh; border-radius: 30px; }
+    main { padding-left: 40px; padding-right: 40px; }
+}
+
+/* Удобные мелкие правки для touch */
+button, .btn-about, a { -webkit-tap-highlight-color: rgba(0,0,0,0); }
+
+/* Улучшение читаемости карточек на маленьких экранах */
+.grid > div, .p-8, .p-6, .p-10 { word-break: break-word; }
+
+/* Минимальные размеры интерактивных блоков */
+button, .nav-btn { touch-action: manipulation; }
+
+/* Скрываем большие отступы для мобильных секций */
+@media (max-width: 768px) {
+    .mb-20, .mb-24 { margin-bottom: 1.25rem; }
+    .text-4xl { font-size: 1.6rem; }
+    .text-5xl { font-size: 1.9rem; }
+    .text-3xl { font-size: 1.25rem; }
 }

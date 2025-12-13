@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine/dist/leaflet-routing-machine.css" />
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
     
     <style>
         :root {
@@ -28,6 +29,7 @@
         #map { height: 65vh; width: 100%; border-radius: 30px; }
         .nav-btn.active { color: var(--primary); transform: translateY(-5px); }
 
+        /* Анимация для кнопки "О проекте" */
         .btn-about {
             position: relative;
             overflow: hidden;
@@ -375,7 +377,7 @@
                         <option value="urgent">🚨 Требуют срочной очистки (>80%)</option>
                         <option value="high">Высокая заполненность (>60%)</option>
                         <option value="normal">Нормальный уровень (20-60%)</option>
-                        <option value="low">Низкая заполненность (<20%)</option>
+                        <option value="low">Низкая заполненность (20%)</option>
                     </select>
 
                     <button onclick="generateStaffStats()" 

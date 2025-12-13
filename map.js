@@ -67,6 +67,10 @@ async function initMap() {
 
     map = L.map('map').setView(userCoords, 14);
 
+    // Экспортируем в глобальную область для взаимодействия из других скриптов
+    window.map = map;
+    window.userCoords = userCoords;
+
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '© OpenStreetMap contributors'
