@@ -1,6 +1,5 @@
 lucide.createIcons();
 
-// База переводов
 const langDB = {
     ru: { 
         title: "ЧИСТЫЙ <br><span class='text-[var(--primary)]'>БИШКЕК</span> В ОДИН КЛИК", 
@@ -25,13 +24,11 @@ function changeLang(val) {
     }
 }
 
-// Переключение страниц
 function showPage(id) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     const page = document.getElementById(id);
     if (page) page.classList.add('active');
 
-    // Если открываем карту — инициализируем её
     if (id === 'map-page') {
         loadMapScripts(() => {
             initMap();
@@ -39,18 +36,15 @@ function showPage(id) {
         });
     }
 
-    // Если открываем staff-панель — генерируем статистику и карточки с мини-картами
     if (id === 'staff-panel') {
         generateStaffStats();
     }
 
-    // Для домашней страницы — загружаем 3D, если нужно
     if (id === 'home') {
         loadThreeJS(() => init3D());
     }
 }
 
-// Переключение темы
 function toggleTheme() {
     const body = document.body;
     if (body.classList.contains('theme-bright')) {
@@ -60,7 +54,6 @@ function toggleTheme() {
     }
 }
 
-// Модальное окно входа персонала
 function openStaffModal() {
     document.getElementById('login-modal').style.display = 'flex';
 }
@@ -69,7 +62,6 @@ function closeStaffModal() {
     document.getElementById('login-modal').style.display = 'none';
 }
 
-// Авторизация (пароль: TAZA1)
 function checkStaffAuth() {
     const pass = document.getElementById('staff-pass').value.trim();
     if (pass === 'TAZA1') {
@@ -81,7 +73,6 @@ function checkStaffAuth() {
     }
 }
 
-// Список локаций для реализма
 const locations = [
     "Парк Ата-Тюрк", "ТЦ Бишкек Парк", "ул. Советская 12", "Ошский рынок", "Ж/М Кок-Жар",
     "Парк Ынтымак", "ТЦ Азия Молл", "ул. Манаса 45", "Центральный Гум", "Аллея Молодёжи",
@@ -91,7 +82,6 @@ const locations = [
     "Парк Дубовый", "ТЦ Гоин", "ул. Фрунзе 87", "Площадь Ала-Тоо", "Ж/М Ак-Ордо"
 ];
 
-// Генерация данных для staff-панели
 function generateStaffStats() {
     const grid = document.getElementById('staff-bins-grid');
     if (!grid) return;
@@ -100,7 +90,6 @@ function generateStaffStats() {
     let totalFill = 0;
     let urgentCount = 0;
 
-    // Загружаем Leaflet один раз для всех мини-карт
     loadMapScripts(() => {
         for (let i = 1; i <= 30; i++) {
             const fill = Math.floor(Math.random() * 100);
@@ -112,7 +101,6 @@ function generateStaffStats() {
             const statusText = fill > 80 ? '🚨 Срочно!' : fill > 60 ? '⚠️ Высокая' : fill > 20 ? '✅ Норма' : '🟢 Низкая';
             const statusColor = fill > 80 ? 'text-red-500' : fill > 60 ? 'text-orange-500' : fill > 20 ? 'text-green-500' : 'text-blue-500';
 
-            // Случайные координаты в Бишкеке
             const lat = 42.87 + (Math.random() - 0.5) * 0.09;
             const lng = 74.5997 + (Math.random() - 0.5) * 0.14;
 
@@ -170,13 +158,11 @@ function generateStaffStats() {
 
             grid.appendChild(card);
 
-            // Инициализируем мини-карту после вставки в DOM
             setTimeout(() => {
                 initMiniMap(i, lat, lng);
             }, 100);
         }
 
-        // Обновляем статистику сверху
         document.getElementById('avg-fill').textContent = Math.round(totalFill / 30) + '%';
         document.getElementById('urgent-count').textContent = urgentCount;
         document.getElementById('last-update').textContent = new Date().toLocaleString('ru-RU');
@@ -185,7 +171,6 @@ function generateStaffStats() {
     });
 }
 
-// Инициализация мини-карты в карточке
 function initMiniMap(binId, lat, lng) {
     const mapId = `mini-map-${binId}`;
     const mapEl = document.getElementById(mapId);
@@ -197,7 +182,6 @@ function initMiniMap(binId, lat, lng) {
         maxZoom: 18
     }).addTo(miniMap);
 
-    // Маркер урны
     L.marker([lat, lng], {
         icon: L.icon({
             iconUrl: 'https://cdn-icons-png.flaticon.com/512/3299/3299935.png',
@@ -206,7 +190,6 @@ function initMiniMap(binId, lat, lng) {
         })
     }).addTo(miniMap);
 
-    // Если известно положение пользователя — показываем и его
     if (window.userCoords) {
         L.marker(window.userCoords, {
             icon: L.divIcon({
@@ -218,7 +201,6 @@ function initMiniMap(binId, lat, lng) {
     }
 }
 
-// Фильтр и поиск в staff-панели
 function filterBins() {
     const searchValue = document.getElementById('staff-search')?.value.toLowerCase() || '';
     const filterValue = document.getElementById('staff-filter')?.value || '';
@@ -244,12 +226,10 @@ function filterBins() {
     });
 }
 
-// Прокрутка к разделу "О проекте"
 function scrollToAbout() {
     document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' });
 }
 
-// Динамическая загрузка Three.js (только для главной)
 function loadThreeJS(callback) {
     if (window.THREE) return callback();
     const script = document.createElement('script');
@@ -285,12 +265,10 @@ function init3D() {
     animate();
 }
 
-// Ресайз
 window.addEventListener('resize', () => {
     if (window.map) window.map.invalidateSize();
 });
 
-// Инициализация при загрузке
 document.addEventListener('DOMContentLoaded', () => {
     showPage('home');
     lucide.createIcons();

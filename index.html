@@ -10,7 +10,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     
-    
     <style>
         :root {
             --bg: #F8FAFC; --text: #0F172A; --primary: #3BCB67; --secondary: #6F3BEF; --accent: #FFD23F;
@@ -28,6 +27,32 @@
         @keyframes pageIn { from { opacity: 0; filter: blur(10px); transform: scale(0.95); } to { opacity: 1; filter: blur(0); transform: scale(1); } }
         #map { height: 65vh; width: 100%; border-radius: 30px; }
         .nav-btn.active { color: var(--primary); transform: translateY(-5px); }
+
+        .btn-about {
+            position: relative;
+            overflow: hidden;
+            animation: pulse-glow 2s infinite;
+        }
+        .btn-about::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle, rgba(59,203,103,0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .btn-about:hover::before {
+            opacity: 1;
+            animation: ripple 1.2s ease-out;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59,203,103,0.4); }
+            50% { box-shadow: 0 0 30px rgba(59,203,103,0.6); }
+        }
+        @keyframes ripple {
+            0% { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
     </style>
 </head>
 <body class="theme-bright">
@@ -57,20 +82,136 @@
 
     <main class="pt-10 pb-32 px-4 lg:px-20">
         
-        <section id="home" class="page active">
-            <div class="flex flex-col lg:flex-row items-center justify-between py-10 gap-10">
-                <div class="lg:w-1/2">
-                    <div class="inline-block px-4 py-2 bg-green-100 text-green-700 rounded-full text-xs font-black mb-6 uppercase tracking-widest">Digital Ecology 2024</div>
-                    <h1 class="text-4xl md:text-7xl font-black leading-none mb-6" id="hero-title">ЧИСТЫЙ <br><span class="text-[var(--primary)]">БИШКЕК</span> В ОДИН КЛИК</h1>
-                    <p class="text-lg opacity-70 mb-10 max-w-md" id="hero-desc">Умные мусорные автоматы Sortix по всему городу. Сдавай пластик — получай деньги на MBank.</p>
-                    <div class="flex flex-wrap gap-4">
-                        <button onclick="showPage('map-page')" class="px-10 py-5 bg-[var(--secondary)] text-white rounded-3xl font-black shadow-2xl hover:scale-105 transition-all">НАЙТИ УРНУ</button>
-                        <button class="px-10 py-5 glass rounded-3xl font-black border-2 border-[var(--primary)] text-[var(--primary)]">О ПРОЕКТЕ</button>
-                    </div>
+     <section id="home" class="page active">
+    <div class="max-w-7xl mx-auto px-4 lg:px-10 py-10">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-12 mb-20">
+            <div class="lg:w-1/2">
+                <div class="inline-block px-4 py-2 bg-green-100 text-green-700 rounded-full text-xs font-black mb-6 uppercase tracking-widest">Digital Ecology 2024</div>
+                <h1 class="text-4xl md:text-7xl font-black leading-none mb-6" id="hero-title">ЧИСТЫЙ <br><span class="text-[var(--primary)]">БИШКЕК</span> В ОДИН КЛИК</h1>
+                <p class="text-lg opacity-70 mb-10 max-w-md" id="hero-desc">
+                    Сдавайте пластик, бумагу и алюминий в умные автоматы Sortix — и получайте реальные деньги на MBank мгновенно. Экология + доход в одном действии!
+                </p>
+                <div class="flex flex-wrap gap-6">
+                    <button onclick="showPage('map-page')" class="px-10 py-5 bg-[var(--secondary)] text-white rounded-3xl font-black shadow-2xl hover:scale-105 transition-all">
+                        НАЙТИ УРНУ
+                    </button>
+                    <a href="about.html" class="btn-about px-10 py-5 glass rounded-3xl font-black border-2 border-[var(--primary)] text-[var(--primary)] shadow-2xl hover:scale-110 transition-all relative z-10">
+                        О ПРОЕКТЕ
+                    </a>
                 </div>
-                <div class="lg:w-1/2 w-full h-[500px]"></div>
+            </div>
+            <div class="lg:w-1/2 w-full h-[500px] bg-gradient-to-br from-[var(--primary)]/10 to-transparent rounded-3xl flex items-center justify-center">
+                <i data-lucide="recycle" class="w-64 h-64 text-[var(--primary)] opacity-30"></i>
+            </div>
+        </div>
+
+        <section class="mb-20">
+            <h2 class="text-4xl font-black uppercase text-center mb-12">Как это работает?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="p-8 bg-slate-50 dark:bg-slate-800 rounded-3xl shadow-xl text-center">
+                    <div class="w-20 h-20 bg-[var(--primary)] rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl font-black">1</div>
+                    <h3 class="font-black text-xl mb-3">Найдите автомат</h3>
+                    <p class="opacity-70">Используйте карту на сайте или приложении</p>
+                </div>
+                <div class="p-8 bg-slate-50 dark:bg-slate-800 rounded-3xl shadow-xl text-center">
+                    <div class="w-20 h-20 bg-[var(--primary)] rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl font-black">2</div>
+                    <h3 class="font-black text-xl mb-3">Отсканируйте QR</h3>
+                    <p class="opacity-70">Из вашего личного кабинета</p>
+                </div>
+                <div class="p-8 bg-slate-50 dark:bg-slate-800 rounded-3xl shadow-xl text-center">
+                    <div class="w-20 h-20 bg-[var(--primary)] rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl font-black">3</div>
+                    <h3 class="font-black text-xl mb-3">Сдайте отходы</h3>
+                    <p class="opacity-70">Пластик, бумага или алюминий</p>
+                </div>
+                <div class="p-8 bg-slate-50 dark:bg-slate-800 rounded-3xl shadow-xl text-center">
+                    <div class="w-20 h-20 bg-[var(--primary)] rounded-full mx-auto mb-6 flex items-center justify-center text-white text-3xl font-black">4</div>
+                    <h3 class="font-black text-xl mb-3">Получите деньги</h3>
+                    <p class="opacity-70">Мгновенно на MBank или другие кошельки</p>
+                </div>
             </div>
         </section>
+
+        <section class="mb-20">
+            <h2 class="text-4xl font-black uppercase text-center mb-12">Почему Sortix?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 bg-gradient-to-br from-green-500 to-green-600 text-white rounded-3xl shadow-2xl">
+                    <h3 class="font-black text-xl mb-4">Экология</h3>
+                    <ul class="space-y-3 text-sm opacity-90">
+                        <li>• Сокращение отходов на свалках на 15 т/месяц</li>
+                        <li>• 100% переработка собранных материалов</li>
+                        <li>• Снижение CO₂ выбросов до 500 т/год</li>
+                    </ul>
+                </div>
+                <div class="p-8 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-3xl shadow-2xl">
+                    <h3 class="font-black text-xl mb-4">Экономика</h3>
+                    <ul class="space-y-3 text-sm opacity-90">
+                        <li>• До 20 сом за кг пластика</li>
+                        <li>• Мгновенный вывод на MBank</li>
+                        <li>• Дополнительный доход для 5 000+ жителей</li>
+                    </ul>
+                </div>
+                <div class="p-8 bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-3xl shadow-2xl">
+                    <h3 class="font-black text-xl mb-4">Технологии</h3>
+                    <ul class="space-y-3 text-sm opacity-90">
+                        <li>• AI для распознавания отходов</li>
+                        <li>• IoT-мониторинг заполненности</li>
+                        <li>• Интеграция с мобильными платежами</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <h2 class="text-4xl font-black uppercase text-center mb-12">Что говорят наши пользователи?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 bg-slate-50 dark:bg-slate-800 rounded-3xl shadow-xl text-center">
+                    <p class="text-lg font-bold mb-3">"Отличная идея! За месяц заработал 1 500 сом на пластике."</p>
+                    <p class="opacity-70">— Айбек, 28 лет, житель Ж/М Кок-Жар</p>
+                </div>
+                <div class="p-8 bg-slate-50 dark:bg-slate-800 rounded-3xl shadow-xl text-center">
+                    <p class="text-lg font-bold mb-3">"Удобно и быстро. Автоматы всегда работают без сбоев."</p>
+                    <p class="opacity-70">— Аида, 35 лет, центр Бишкека</p>
+                </div>
+                <div class="p-8 bg-slate-50 dark:bg-slate-800 rounded-3xl shadow-xl text-center">
+                    <p class="text-lg font-bold mb-3">"Экология важна! Рад помогать городу и зарабатывать."</p>
+                    <p class="opacity-70">— Нурлан, 42 года, Парк Ата-Тюрк</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <h2 class="text-4xl font-black uppercase text-center mb-12">Статистика Sortix</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="p-8 bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] text-white rounded-3xl shadow-2xl text-center">
+                    <p class="text-4xl font-black mb-2">15 т</p>
+                    <p class="opacity-90">Собрано пластика</p>
+                </div>
+                <div class="p-8 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-3xl shadow-2xl text-center">
+                    <p class="text-4xl font-black mb-2">5 000+</p>
+                    <p class="opacity-90">Активных пользователей</p>
+                </div>
+                <div class="p-8 bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-3xl shadow-2xl text-center">
+                    <p class="text-4xl font-black mb-2">750 000 сом</p>
+                    <p class="opacity-90">Выплачено вознаграждений</p>
+                </div>
+                <div class="p-8 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-3xl shadow-2xl text-center">
+                    <p class="text-4xl font-black mb-2">30</p>
+                    <p class="opacity-90">Установленных автоматов</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="text-center py-20 bg-gradient-to-br from-[var(--primary)]/10 to-transparent rounded-3xl shadow-inner">
+            <h2 class="text-5xl font-black uppercase mb-6">Присоединяйся к нам!</h2>
+            <p class="text-xl opacity-80 mb-10 max-w-3xl mx-auto">
+                Каждый сданный килограмм отходов — это вклад в чистый Бишкек и дополнительный доход для вас. Станьте частью экологической революции уже сегодня!
+            </p>
+            <button onclick="showPage('map-page')" class="px-12 py-6 bg-[var(--secondary)] text-white rounded-3xl font-black text-xl shadow-2xl hover:scale-105 transition-all">
+                НАЙТИ БЛИЖАЙШИЙ АВТОМАТ
+            </button>
+        </section>
+    </div>
+</section>
 
         <section id="map-page" class="page">
             <div class="flex justify-between items-end mb-6">
@@ -86,142 +227,171 @@
         </section>
 
         <section id="profile" class="page">
-            <div class="max-w-4xl mx-auto">
-                <div class="bg-white dark:bg-slate-800 rounded-[3rem] p-8 shadow-2xl overflow-hidden relative">
-                    <div class="absolute top-0 right-0 w-64 h-64 bg-[var(--secondary)] opacity-10 rounded-full -mr-20 -mt-20"></div>
+            <div class="max-w-5xl mx-auto py-10">
+                <div class="bg-white dark:bg-slate-800 rounded-[3.5rem] p-10 shadow-2xl overflow-hidden relative">
+                    <div class="absolute top-0 right-0 w-80 h-80 bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] opacity-10 rounded-full blur-3xl"></div>
                     
-                    <div class="flex flex-col md:flex-row gap-10 items-center">
+                    <div class="flex flex-col md:flex-row gap-12 items-center mb-12">
                         <div class="relative">
-                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Lucky" class="w-40 h-40 bg-slate-100 rounded-[2.5rem] border-4 border-[var(--primary)] p-2">
-                            <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-[var(--accent)] text-black px-4 py-1 rounded-full font-black text-[10px]">PREMIUM</div>
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Lucky" class="w-48 h-48 bg-slate-100 rounded-[3rem] border-8 border-[var(--primary)] p-3 shadow-2xl">
+                            <div class="absolute -bottom-5 left-1/2 -translate-x-1/2 bg-[var(--accent)] text-black px-6 py-2 rounded-full font-black text-sm shadow-lg">PREMIUM</div>
                         </div>
-                        <div class="flex-1">
-                            <h2 class="text-4xl font-black mb-2">Алексей Смирнов</h2>
-                            <p class="opacity-50 font-bold mb-6 tracking-widest uppercase text-xs">Eco-Warrior Level 12</p>
-                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                                <div class="p-4 bg-slate-50 dark:bg-slate-700 rounded-2xl">
-                                    <p class="text-[10px] uppercase font-black opacity-40">Баланс</p>
-                                    <p class="text-xl font-black text-[var(--primary)]">2,840 с</p>
+                        <div class="flex-1 text-center md:text-left">
+                            <h2 class="text-5xl font-black mb-3">Алексей Смирнов</h2>
+                            <p class="opacity-60 font-bold mb-8 tracking-widest uppercase text-sm">Eco-Warrior • Уровень 12</p>
+                            
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                                <div class="p-6 bg-gradient-to-br from-[var(--primary)]/10 to-transparent rounded-3xl border border-[var(--primary)]/20">
+                                    <p class="text-xs uppercase font-black opacity-60 mb-1">Баланс</p>
+                                    <p class="text-3xl font-black text-[var(--primary)]">1 250 сом</p>
                                 </div>
-                                <div class="p-4 bg-slate-50 dark:bg-slate-700 rounded-2xl">
-                                    <p class="text-[10px] uppercase font-black opacity-40">Пластик</p>
-                                    <p class="text-xl font-black">142 шт</p>
+                                <div class="p-6 bg-slate-50 dark:bg-slate-700 rounded-3xl">
+                                    <p class="text-xs uppercase font-black opacity-60 mb-1">Пластик</p>
+                                    <p class="text-2xl font-black">87 шт</p>
                                 </div>
-                                <div class="p-4 bg-slate-50 dark:bg-slate-700 rounded-2xl">
-                                    <p class="text-[10px] uppercase font-black opacity-40">Бумага</p>
-                                    <p class="text-xl font-black">45 кг</p>
+                                <div class="p-6 bg-slate-50 dark:bg-slate-700 rounded-3xl">
+                                    <p class="text-xs uppercase font-black opacity-60 mb-1">Бумага</p>
+                                    <p class="text-2xl font-black">32 кг</p>
                                 </div>
-                                <div class="p-4 bg-slate-50 dark:bg-slate-700 rounded-2xl">
-                                    <p class="text-[10px] uppercase font-black opacity-40">Алюминий</p>
-                                    <p class="text-xl font-black">12 шт</p>
+                                <div class="p-6 bg-slate-50 dark:bg-slate-700 rounded-3xl">
+                                    <p class="text-xs uppercase font-black opacity-60 mb-1">Алюминий</p>
+                                    <p class="text-2xl font-black">9 шт</p>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div class="p-8 glass rounded-3xl border-2 border-dashed border-slate-300 flex flex-col items-center">
-                            <img src="https://api.qrserver.com/v1/create-qr-code/?data=SortixUser123&size=150x150" class="rounded-xl mb-4">
-                            <p class="font-black text-xs uppercase opacity-40">Ваш личный QR для автомата</p>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                        <!-- QR-код -->
+                        <div class="p-10 glass rounded-3xl border-2 border-dashed border-[var(--primary)]/30 flex flex-col items-center backdrop-blur-xl">
+                            <h3 class="font-black text-xl mb-6 uppercase tracking-wider">Ваш QR-код для автоматов</h3>
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?data=SortixUser123&size=200x200" class="rounded-2xl shadow-2xl mb-6">
+                            <p class="text-center opacity-70 text-sm max-w-xs">Просто поднесите к сканеру на любом автомате Sortix</p>
                         </div>
-                        <div class="p-8 bg-slate-900 text-white rounded-3xl">
-                            <h4 class="font-black mb-4 uppercase text-xs tracking-widest">Вывод средств</h4>
-                            <div class="space-y-3">
-                                <button class="w-full p-4 rounded-xl bg-white/10 flex items-center justify-between hover:bg-white/20 transition">
-                                    <span class="font-bold text-sm">MBank (Кыргызстан)</span>
-                                    <i data-lucide="chevron-right"></i>
+
+                        <!-- Вывод средств — красивый дизайн -->
+                        <div class="p-10 bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl text-white shadow-2xl">
+                            <h3 class="font-black text-2xl mb-8 uppercase tracking-wider">Вывод средств</h3>
+                            <div class="space-y-4">
+                                <button onclick="alert('Заявка на вывод в MBank отправлена!')" 
+                                        class="group w-full p-6 rounded-2xl bg-gradient-to-r from-green-600 to-emerald-600 flex items-center justify-between hover:from-green-500 hover:to-emerald-500 transition-all shadow-lg hover:shadow-xl hover:scale-105">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                                            <i data-lucide="smartphone" class="w-6 h-6"></i>
+                                        </div>
+                                        <div class="text-left">
+                                            <p class="font-black">MBank</p>
+                                            <p class="text-xs opacity-80">Мгновенно • Без комиссии</p>
+                                        </div>
+                                    </div>
+                                    <i data-lucide="arrow-right" class="w-6 h-6 group-hover:translate-x-2 transition"></i>
                                 </button>
-                                <button class="w-full p-4 rounded-xl bg-white/10 flex items-center justify-between hover:bg-white/20 transition">
-                                    <span class="font-bold text-sm">O! Деньги</span>
-                                    <i data-lucide="chevron-right"></i>
+
+                                <button onclick="alert('Заявка на вывод в O! Деньги отправлена!')" 
+                                        class="group w-full p-6 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 flex items-center justify-between hover:from-orange-500 hover:to-amber-500 transition-all shadow-lg hover:shadow-xl hover:scale-105">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                                            <i data-lucide="wallet" class="w-6 h-6"></i>
+                                        </div>
+                                        <div class="text-left">
+                                            <p class="font-black">O! Деньги</p>
+                                            <p class="text-xs opacity-80">До 5 минут</p>
+                                        </div>
+                                    </div>
+                                    <i data-lucide="arrow-right" class="w-6 h-6 group-hover:translate-x-2 transition"></i>
                                 </button>
-                                <button class="w-full p-4 rounded-xl bg-white/10 flex items-center justify-between hover:bg-white/20 transition">
-                                    <span class="font-bold text-sm">Optima Bank</span>
-                                    <i data-lucide="chevron-right"></i>
+
+                                <button onclick="alert('Заявка на вывод в Optima Bank отправлена!')" 
+                                        class="group w-full p-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 flex items-center justify-between hover:from-blue-500 hover:to-indigo-500 transition-all shadow-lg hover:shadow-xl hover:scale-105">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                                            <i data-lucide="building-2" class="w-6 h-6"></i>
+                                        </div>
+                                        <div class="text-left">
+                                            <p class="font-black">Optima Bank</p>
+                                            <p class="text-xs opacity-80">В течение дня</p>
+                                        </div>
+                                    </div>
+                                    <i data-lucide="arrow-right" class="w-6 h-6 group-hover:translate-x-2 transition"></i>
                                 </button>
                             </div>
+                            <p class="text-center text-xs opacity-70 mt-8">Минимальная сумма вывода: 100 сом</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-   <section id="staff-panel" class="page">
-    <div class="px-4 lg:px-0">
-        <!-- Заголовок и общая статистика -->
-        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-10">
-            <div class="flex items-center gap-4">
-                <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center text-white shadow-xl">
-                    <i data-lucide="shield-alert" class="w-8 h-8"></i>
+        <!-- Твой staff-panel остаётся без изменений -->
+        <section id="staff-panel" class="page">
+            <div class="px-4 lg:px-0">
+                <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 mb-10">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center text-white shadow-xl">
+                            <i data-lucide="shield-alert" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-4xl font-black uppercase">Техническая панель</h2>
+                            <p class="opacity-60 text-sm">Мониторинг и управление автоматами Sortix в реальном времени</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm opacity-60 uppercase tracking-wider">Последнее обновление</p>
+                        <p class="text-2xl font-black" id="last-update">13 декабря 2025, 14:32</p>
+                    </div>
                 </div>
-                <div>
-                    <h2 class="text-4xl font-black uppercase">Техническая панель</h2>
-                    <p class="opacity-60 text-sm">Мониторинг и управление автоматами Sortix в реальном времени</p>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+                    <div class="p-6 bg-gradient-to-br from-green-500 to-green-600 text-white rounded-3xl shadow-2xl">
+                        <p class="text-xs uppercase font-black opacity-80 mb-2">Активных автоматов</p>
+                        <p class="text-3xl font-black">30</p>
+                        <p class="text-xs opacity-70 mt-2">100% онлайн</p>
+                    </div>
+                    <div class="p-6 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-3xl shadow-2xl">
+                        <p class="text-xs uppercase font-black opacity-80 mb-2">Средняя заполненность</p>
+                        <p class="text-3xl font-black" id="avg-fill">54%</p>
+                        <p class="text-xs opacity-70 mt-2">Норма</p>
+                    </div>
+                    <div class="p-6 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-3xl shadow-2xl">
+                        <p class="text-xs uppercase font-black opacity-80 mb-2">Требуют очистки</p>
+                        <p class="text-3xl font-black" id="urgent-count">7</p>
+                        <p class="text-xs opacity-70 mt-2">>80% заполнено</p>
+                    </div>
+                    <div class="p-6 bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-3xl shadow-2xl">
+                        <p class="text-xs uppercase font-black opacity-80 mb-2">Собрано сегодня</p>
+                        <p class="text-3xl font-black">142 кг</p>
+                        <p class="text-xs opacity-70 mt-2">+28% к вчера</p>
+                    </div>
+                </div>
+
+                <div class="mb-8 flex flex-col md:flex-row gap-4">
+                    <input type="text" id="staff-search" placeholder="Поиск по ID урны или адресу (например: BIN #12, парк)" 
+                           onkeyup="filterBins()" 
+                           class="flex-1 p-5 bg-slate-100 dark:bg-slate-800 rounded-2xl border-none focus:outline-none focus:ring-4 focus:ring-[var(--primary)]/30 text-lg">
+
+                    <select id="staff-filter" onchange="filterBins()" 
+                            class="p-5 bg-slate-100 dark:bg-slate-800 rounded-2xl min-w-[200px]">
+                        <option value="">Все автоматы</option>
+                        <option value="urgent">🚨 Требуют срочной очистки (>80%)</option>
+                        <option value="high">Высокая заполненность (>60%)</option>
+                        <option value="normal">Нормальный уровень (20-60%)</option>
+                        <option value="low">Низкая заполненность (<20%)</option>
+                    </select>
+
+                    <button onclick="generateStaffStats()" 
+                            class="px-8 py-5 bg-[var(--secondary)] text-white rounded-2xl font-black shadow-xl hover:scale-105 transition-all flex items-center gap-3">
+                        <i data-lucide="refresh-cw"></i> Обновить данные
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="staff-bins-grid"></div>
+
+                <div class="mt-12 pt-8 border-t border-slate-300 dark:border-slate-700 text-center opacity-60">
+                    <p class="text-sm">Sortix Staff Panel v1.4 | Только для авторизованного персонала</p>
+                    <p class="text-xs mt-2">При проблемах с автоматом — свяжитесь с техподдержкой: +996 999 123 456</p>
                 </div>
             </div>
-            <div class="text-right">
-                <p class="text-sm opacity-60 uppercase tracking-wider">Последнее обновление</p>
-                <p class="text-2xl font-black" id="last-update">13 декабря 2025, 14:32</p>
-            </div>
-        </div>
-
-        <!-- Общая статистика по сети -->
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
-            <div class="p-6 bg-gradient-to-br from-green-500 to-green-600 text-white rounded-3xl shadow-2xl">
-                <p class="text-xs uppercase font-black opacity-80 mb-2">Активных автоматов</p>
-                <p class="text-3xl font-black">30</p>
-                <p class="text-xs opacity-70 mt-2">100% онлайн</p>
-            </div>
-            <div class="p-6 bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-3xl shadow-2xl">
-                <p class="text-xs uppercase font-black opacity-80 mb-2">Средняя заполненность</p>
-                <p class="text-3xl font-black" id="avg-fill">54%</p>
-                <p class="text-xs opacity-70 mt-2">Норма</p>
-            </div>
-            <div class="p-6 bg-gradient-to-br from-orange-500 to-red-500 text-white rounded-3xl shadow-2xl">
-                <p class="text-xs uppercase font-black opacity-80 mb-2">Требуют очистки</p>
-                <p class="text-3xl font-black" id="urgent-count">7</p>
-                <p class="text-xs opacity-70 mt-2">>80% заполнено</p>
-            </div>
-            <div class="p-6 bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-3xl shadow-2xl">
-                <p class="text-xs uppercase font-black opacity-80 mb-2">Собрано сегодня</p>
-                <p class="text-3xl font-black">142 кг</p>
-                <p class="text-xs opacity-70 mt-2">+28% к вчера</p>
-            </div>
-        </div>
-
-        <!-- Фильтры и поиск -->
-        <div class="mb-8 flex flex-col md:flex-row gap-4">
-            <input type="text" id="staff-search" placeholder="Поиск по ID урны или адресу (например: BIN #12, парк)" 
-                   onkeyup="filterBins()" 
-                   class="flex-1 p-5 bg-slate-100 dark:bg-slate-800 rounded-2xl border-none focus:outline-none focus:ring-4 focus:ring-[var(--primary)]/30 text-lg">
-
-            <select id="staff-filter" onchange="filterBins()" 
-                    class="p-5 bg-slate-100 dark:bg-slate-800 rounded-2xl min-w-[200px]">
-                <option value="">Все автоматы</option>
-                <option value="urgent">🚨 Требуют срочной очистки (>80%)</option>
-                <option value="high">Высокая заполненность (>60%)</option>
-                <option value="normal">Нормальный уровень (20-60%)</option>
-                <option value="low">Низкая заполненность (20%)</option>
-            </select>
-
-            <button onclick="generateStaffStats()" 
-                    class="px-8 py-5 bg-[var(--secondary)] text-white rounded-2xl font-black shadow-xl hover:scale-105 transition-all flex items-center gap-3">
-                <i data-lucide="refresh-cw"></i> Обновить данные
-            </button>
-        </div>
-
-        <!-- Сетка урн -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="staff-bins-grid">
-            <!-- Карточки будут генерироваться через JS -->
-        </div>
-
-        <!-- Подвал панели -->
-        <div class="mt-12 pt-8 border-t border-slate-300 dark:border-slate-700 text-center opacity-60">
-            <p class="text-sm">Sortix Staff Panel v1.4 | Только для авторизованного персонала</p>
-            <p class="text-xs mt-2">При проблемах с автоматом — свяжитесь с техподдержкой: +996 999 123 456</p>
-        </div>
-    </div>
-</section>
+        </section>
     </main>
 
     <div id="login-modal" class="fixed inset-0 z-[200] hidden items-center justify-center p-6 bg-black/80 backdrop-blur-xl">
